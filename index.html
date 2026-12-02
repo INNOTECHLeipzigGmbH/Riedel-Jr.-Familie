@@ -667,7 +667,7 @@ let chatBereich = null;
 function chatHtml(list) {
   if (!list.length) return `<div class="empty">Noch keine Nachrichten.</div>`;
   return list.map(m => { const mine = m.person_id === DATA.me.id; const del = mine || isOwner();
-    return `<div class="msg ${mine ? "mine" : ""}"><div class="mb">${esc(m.text)}</div><small>${esc(m.wer || "")}${m.wer ? " · " : ""}${esc(fmtTs(m.erstellt))}${del ? ` <button type="button" data-act="b-del" data-mid="${m.id}" aria-label="Nachricht löschen">✕</button>` : ""}</small></div>`; }).join("");
+    return `<div class="msg ${mine ? "mine" : ""}"><div class="mb">${esc(m.text)}</div><small>${esc(m.wer || "")}${m.wer ? " · " : ""}${esc(fmtTs(m.erstellt))}${del ? ` <button type="button" data-act="m-del" data-mid="${m.id}" aria-label="Nachricht löschen">✕</button>` : ""}</small></div>`; }).join("");
 }
 async function refreshChat(scrollEnd) {
   if (!chatBereich) return;
@@ -1164,7 +1164,7 @@ document.addEventListener("click", async e => {
       try { await rpc("fb_bereich_chat_senden", { p_bereich: chatBereich, p_text: txt }); inp.value = ""; await refreshChat(true); inp.focus(); } catch (er) { alert("Nachricht konnte nicht gesendet werden: " + er.message); }
       el.disabled = false; break;
     }
-    case "b-del": {
+    case "m-del": {
       if (!confirm("Diese Nachricht löschen?")) break;
       try { await rpc("fb_bereich_chat_loeschen", { p_id: el.dataset.mid }); await refreshChat(false); } catch (er) { alert("Löschen fehlgeschlagen: " + er.message); }
       break;
